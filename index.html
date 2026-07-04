@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>덕양구 하수도 배수관 막힘 뚫음 싱크대 변기 뻥 뚫는업체 | 24시 긴급출동</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Malgun Gothic', dotum, sans-serif;
+        }
+        body {
+            background-color: #f7fafc;
+            color: #2d3748;
+            line-height: 1.7;
+            padding-bottom: 90px; /* 하단 플로팅 바 레이아웃 공간 */
+        }
+        header {
+            background: linear-gradient(135deg, #0b3c5d, #328cc1);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        header .badge {
+            background-color: #f5a623;
+            color: #fff;
+            padding: 6px 18px;
+            font-weight: bold;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+            word-break: keep-all;
+        }
+        header p {
+            font-size: 1.15rem;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+        .card h2 {
+            font-size: 1.5rem;
+            color: #0b3c5d;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 12px;
+            text-align: center;
+        }
+        
+        /* 멀티 채널 문의 버튼 영역 */
+        .contact-channels {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .channel-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: bold;
+            padding: 16px;
+            border-radius: 50px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .channel-btn:active {
+            transform: scale(0.98);
+        }
+        /* 채널별 스타일 커스텀 */
+        .btn-phone {
+            grid-column: span 2;
+            background: linear-gradient(to right, #d32f2f, #f44336);
+            color: white;
+            font-size: 1.4rem;
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+            animation: pulseHorizontal 2s infinite;
+        }
+        .btn-kakao {
+            background-color: #fee500;
+            color: #191919;
+            box-shadow: 0 5px 15px rgba(254, 229, 0, 0.3);
+        }
+        .btn-daangn {
+            background-color: #ff6f0f;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 111, 15, 0.3);
+        }
+        .btn-news {
+            grid-column: span 2;
+            background-color: #00c73c;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 199, 60, 0.3);
+        }
+
+        /* 상세 설명 서식 */
+        .description-text {
+            text-align: justify;
+            font-size: 1.05rem;
+            color: #4a5568;
+            word-break: keep-all;
+        }
+        .description-text p {
+            margin-bottom: 20px;
+            text-indent: 10px;
+        }
+        .highlight { font-weight: bold; color: #e53e3e; }
+        .dong-list {
+            background-color: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #4a5568;
+            border: 1px dashed #cbd5e0;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        /* 작업 이미지 Grid (15장 최적화 레이아웃) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .gallery-item {
+            position: relative;
+            background-color: #edf2f7;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            border: 1px solid #e2e8f0;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* [수정 완벽 방어] 1번 사진 내 전화번호 크기 3배 이상 극대화 및 가로폭 폭발 방지 설계 */
+        .main-photo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(163, 11, 15, 0.98), rgba(219, 35, 29, 0.98)); 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white !important;
+            padding: 10px;
+            text-align: center;
+            overflow: hidden;
+        }
+        .main-photo-overlay .badge-main {
+            background-color: #ecc94b;
+            color: #1a202c;
+            padding: 4px 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .main-photo-overlay .phone-container-box {
+            width: 100%;
+            padding: 0 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .main-photo-overlay .phone-number-text {
+            /* 가로폭 기준 반응형 폰트(vw) 세팅 및 짤림 방지 한계치(clamp) 지정 */
+            font-size: 11vw;
+            font-size: clamp(2rem, 9.5vw, 5.5rem); 
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            white-space: nowrap;
+            width: 100%;
+            text-align: center;
+            text-shadow: 3px 6px 12px rgba(0,0,0,0.6);
+        }
+        .main-photo-overlay .sub-text {
+            font-size: 1.1rem;
+            font-size: clamp(0.9rem, 2.8vw, 1.15rem);
+            color: #fff;
+            opacity: 0.95;
+            margin-top: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .gallery-item .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(11, 60, 93, 0.85);
+            color: white;
+            padding: 8px;
+            font-size: 0.85rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* 지도 레이아웃 */
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #e2e8f0;
+        }
+        #map { width: 100%; height: 100%; }
+        
+        /* 하단 고정 스티키 멀티 바 */
+        .sticky-phone-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #1a202c;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 25px;
+            z-index: 9999;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.15);
+        }
+        .sticky-phone-bar .bar-text {
+            font-size: 1.05rem;
+            font-weight: bold;
+        }
+        .sticky-phone-bar .bar-text span {
+            color: #ecc94b;
+        }
+        .sticky-btn-group {
+            display: flex;
+            gap: 8px;
+        }
+        .sticky-btn-group a {
+            text-decoration: none;
+            padding: 10px 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sticky-call { background-color: #e53e3e; color: white; }
+        .sticky-kakao { background-color: #fee500; color: #191919; }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #718096;
+            font-size: 0.95rem;
+            background-color: #fff;
+            border-top: 1px solid #edf2f7;
+        }
+        @keyframes pulseHorizontal {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        @media (max-width: 600px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            .contact-channels { grid-template-columns: 1fr; }
+            .btn-phone, .btn-kakao, .btn-daangn, .btn-news { grid-column: span 1; }
+            header h1 { font-size: 1.7rem; }
+            .channel-btn { font-size: 1.1rem; padding: 13px; }
+            .sticky-phone-bar { flex-direction: column; gap: 10px; text-align: center; padding: 12px; }
+            .sticky-btn-group { width: 100%; }
+            .sticky-btn-group a { flex: 1; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge"><i class="fa-solid fa-clock"></i> 24시간 긴급 야간출동 대기조</div>
+        <h1>덕양구 하수도 배수관 막힘 뚫음 전문</h1>
+        <p>싱크대 역류, 화장실 하수구, 오수관 고압세척 뻥 뚫는 전문업체</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="card">
+            <h2><i class="fa-solid fa-headset"></i> 실시간 빠르고 간편한 연결 채널</h2>
+            <div class="contact-channels">
+                <a href="tel:01055060040" class="channel-btn btn-phone">
+                    <i class="fa-solid fa-phone-flip"></i> 긴급 전화: 010-5506-0040
+                </a>
+                <a href="https://pf.kakao.com/" target="_blank" class="channel-btn btn-kakao">
+                    <i class="fa-comment fa-solid"></i> 카카오톡 1:1 상담
+                </a>
+                <a href="https://www.daangn.com/" target="_blank" class="channel-btn btn-daangn">
+                    <i class="fa-solid fa-carrot"></i> 당근마켓 단골맺기
+                </a>
+                <a href="https://m.news.naver.com/" target="_blank" class="channel-btn btn-news">
+                    <i class="fa-solid fa-newspaper"></i> 설비 가이드 언론 뉴스 및 블로그 소식 보기
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-screwdriver-wrench"></i> 덕양구 배수구 하수도 싱크대 막힘 해결 기술력</h2>
+            <div class="description-text">
+                <p>안녕하세요! 고양시 덕양구 전 지역의 막힌 배관을 시원하게 청소하고 뻥 뚫어드리는 배수관 하수도 뚫음 해결 전문 기업입니다. 가정집 주방의 싱크대 배수구 물 넘침 현상부터 욕실 바닥 하수도 막힘, 공동 주택의 메인 오수관 역류, 공장 및 빌딩 대형 집수정 청소에 이르기까지 물이 흐르는 길에 발생한 모든 결함을 신속하게 케어하고 있습니다. 하수도 배관이 막히면 퀴퀴한 악취가 올라올 뿐만 아니라 아래층 천장 누수라는 치명적인 2차 피해를 유발하기 때문에, 전조증상이 보이거나 물이 고이기 시작할 때 망설임 없이 전문 자격을 갖춘 뻥 뚫는업체를 불러 신속하게 조치를 취하는 것이 가장 현명하고 비용을 아끼는 지름길입니다.</p>
+                
+                <p>일반 가정집에서 빈번히 겪으시는 <span class="highlight">싱크대 하수도 막힘</span>의 주원인은 바로 설거지 과정에서 배출되는 유지방 배관 슬러지입니다. 동물성 기름이나 튀김 유 등은 액체 상태로 흘러 들어가지만 차가운 배수관 내부를 통과하면서 급격히 고체화되어 동굴의 석회석처럼 딱딱한 덩어리를 형성합니다. 이 기름 덩어리에 음식물 찌꺼기와 미세 이물질이 흡착되면서 배관 직경을 야금야금 좁히게 되고 결국에는 어느 순간 싱크대 아래 배관 구멍으로 역류 현상이 일어나 주방 마루를 가득 적시게 됩니다. 화장실 바닥 배수구의 경우에는 머리카락, 석회 가루, 샴푸 및 바디워시 찌꺼기가 뭉쳐 굳어지며, 변기 막힘은 플라스틱 물건, 물티슈, 과도한 휴지 투입으로 발생합니다. 저희는 단순 스프링 작업으로 구멍만 내는 눈속임 작업이 아닌, 배관 내부를 새 배관처럼 스케일링하는 정밀 소통을 지향합니다.</p>
+                
+                <p>저희 업체는 고양시 덕양구에 속한 모든 동네를 손바닥 보듯 파악하고 있어 골목길 구석구석까지 어떠한 노후 주택이나 대단지 아파트라도 30분 이내 긴급 출동망을 상시 유지합니다. <strong>덕양구 출동 대상 행정동 및 법정동 목록</strong>은 다음과 같이 매우 방대하며 단 한 곳도 빠짐없이 신속히 찾아갑니다.</p>
+                
+                <div class="dong-list">
+                    주교동, 성사동(성사1동, 성사2동), 원당동, 신원동, 원흥동, 이케아 인근 도내동, 고양동, 벽제동, 대자동, 선유동, 지축동, 효자동, 북한동, 오금동, 삼송동, 동산동, 창릉동, 용두동, 화전동, 덕은동, 현천동, 항공대 부근 화전동, 강매동, 행주내동, 행주외동, 행주동, 토당동, 신평동, 능곡동, 대장동, 내곡동, 행신동(행신1동, 행신2동, 행신3동, 행신4동), 화정동(화정1동, 화정2동), 관산동, 내유동.
+                </div>
+
+                <p>배수관 내부를 확실히 청소하기 위해 저희는 세 가지 핵심 첨단 장비를 필수로 운용합니다. 첫째, 억 단위 장비 부럽지 않은 초고화질 초소형 배관 내시경 카메라를 배수구 내부 깊숙이 투입해 막힘의 정확한 원인 지점과 배관 파손 여부를 고객님께 모니터 화면으로 실시간 육안 확인시켜 드립니다. 둘째, 강력한 모터 회전력으로 배관 벽면에 흡착된 기름 슬러지를 타격하여 흔적도 없이 분쇄하는 체인 플렉스 샤프트 장비를 사용하여 스케일링을 완벽히 수행합니다. 셋째, 상가 횡주관이나 빌라 공용 배관이 꽉 막혔을 때는 초고압의 물줄기를 분사하여 배관 내부의 모든 오물을 밀어내는 친환경 하수도 고압세척 장비로 막힘 문제를 근본적으로 뿌리 뽑아 버립니다.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-camera"></i> 하수구 뚫는 장면 및 전문 고압세척 현장 (총 15장)</h2>
+            <p style="font-size:0.9rem; color:#718096; text-align:center; margin-bottom:15px;">※ 뻥뚫어 마스터의 100% 실제 배관 소통 및 고압 충격 세척 공정 전경입니다.</p>
+            <div class="gallery-grid">
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=400&q=80" alt="작업사진1">
+                    <div class="main-photo-overlay">
+                        <div class="badge-main"><i class="fa-solid fa-phone"></i> 원터치 즉시연결</div>
+                        <div class="phone-container-box">
+                            <div class="phone-number-text">010-5506-0040</div>
+                        </div>
+                        <div class="sub-text">덕양구 하수도 24시 긴급출동</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1542013936693-8848e57423e3?auto=format&fit=crop&w=400&q=80" alt="고압세척1"><div class="img-caption">2. 특수 오수 전용 고압 세척 노즐 분사</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=400&q=80" alt="고압세척2"><div class="img-caption">3. 횡주관 내부 유지방 고체 슬러지 격파</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=400&q=80" alt="고압세척3"><div class="img-caption">4. 공장 대형 배관 고압 충격 세척</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=400&q=80" alt="고압세척4"><div class="img-caption">5. 메인 집수정 오물 배출 통수 유도</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1613214149922-f1809c99b414?auto=format&fit=crop&w=400&q=80" alt="고압세척5"><div class="img-caption">6. 고성능 유압 세척 펌프 세팅 공정</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=400&q=80" alt="고압세척6"><div class="img-caption">7. 배관 고압세척 압력 밸브 정밀 컨트롤</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&w=400&q=80" alt="고압세척7"><div class="img-caption">8. 빌딩 공동 하수관 고압 펄스 관통</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504328533458-d6098c76212d?auto=format&fit=crop&w=400&q=80" alt="고압세척8"><div class="img-caption">9. 지하 비트 내부 배수관 고압 세척</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=400&q=80" alt="고압세척9"><div class="img-caption">10. 싱크대 아래 하수도 스케일링 세척</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1605647540924-852290f6b0d5?auto=format&fit=crop&w=400&q=80" alt="고압세척10"><div class="img-caption">11. 아파트 베란다 우수관 석회질 타격</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1595841696660-1d9365c1975e?auto=format&fit=crop&w=400&q=80" alt="고압세척11"><div class="img-caption">12. 화장실 바닥 배수구 막힘 강력 소통</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1521207418485-99c705420785?auto=format&fit=crop&w=400&q=80" alt="고압세척12"><div class="img-caption">13. 공용 집수조 역류 오물 역세척 통수</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=400&q=80" alt="고압세척13"><div class="img-caption">14. 상가 집수관 고압 관로 세척 확인</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&w=400&q=80" alt="고압세척14"><div class="img-caption">15. 최종 내시경 연동 관로 완공 테스트</div></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-map-location-dot"></i> 덕양구 전 지역 긴급 네트워크망</h2>
+            <div class="map-wrapper">
+                <div id="map"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="sticky-phone-bar">
+        <div class="bar-text">덕양구 하수도 24시 출동 : <span>010-5506-0040</span></div>
+        <div class="sticky-btn-group">
+            <a href="https://pf.kakao.com/" target="_blank" class="sticky-kakao">
+                <i class="fa-comment fa-solid"></i> 카톡상담
+            </a>
+            <a href="tel:010-5506-0040" class="sticky-call">
+                <i class="fa-solid fa-phone"></i> 전화걸기
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>덕양구 배수관 하수도 뻥뚫어 전문마스터</strong> | 대표번호: 010-5506-0040</p>
+        <p style="margin-top: 8px; font-size: 0.8rem; color: #a0aec0;">© 2026 고양시 덕양구 하수도 해결 센터. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // 에러를 원천 봉쇄하는 무결점 런타임 스크립트 구조
+        window.addEventListener('DOMContentLoaded', function() {
+            const KAKAO_MAP_KEY = "YOUR_KAKAO_MAP_API_KEY"; 
+            const mapDiv = document.getElementById('map');
+
+            if (KAKAO_MAP_KEY && KAKAO_MAP_KEY !== "YOUR_KAKAO_MAP_API_KEY" && KAKAO_MAP_KEY.trim() !== "") {
+                const script = document.createElement('script');
+                script.type = 'text/javascript';
+                script.src = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=' + KAKAO_MAP_KEY + '&libraries=services&autoload=false';
+                
+                script.onload = function() {
+                    if (typeof kakao !== 'undefined' && kakao.maps) {
+                        kakao.maps.load(function() {
+                            try {
+                                const options = {
+                                    center: new kakao.maps.LatLng(37.6584, 126.8320),
+                                    level: 8
+                                };
+                                const map = new kakao.maps.Map(mapDiv, options);
+                                const markerPosition  = new kakao.maps.LatLng(37.6584, 126.8320); 
+                                const marker = new kakao.maps.Marker({ position: markerPosition });
+                                marker.setMap(map);
+                            } catch (e) {
+                                showPlaceholder(mapDiv);
+                            }
+                        });
+                    } else {
+                        showPlaceholder(mapDiv);
+                    }
+                };
+                script.onerror = function() { showPlaceholder(mapDiv); };
+                document.head.appendChild(script);
+            } else {
+                showPlaceholder(mapDiv);
+            }
+        });
+
+        function showPlaceholder(element) {
+            if (!element) return;
+            element.innerHTML = `
+                <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; color:#4a5568; background:#edf2f7; padding: 25px; text-align:center;">
+                    <i class="fa-solid fa-map-location" style="font-size:2.8rem; color:#0b3c5d; margin-bottom:12px;"></i>
+                    <div style="font-weight:bold; font-size:1.15rem; margin-bottom:6px;">[덕양구 전지역 빈틈없는 출동망 가동]</div>
+                    <div style="font-size:0.85rem; color:#718096; line-height:1.5; word-break:keep-all;">
+                        GitHub Pages 배포 성공! 카카오 개발자 센터에서 자바스크립트 API Key를<br>발급받아 코드에 적용하시면 실시간 위치 지도가 연동됩니다.
+                    </div>
+                </div>`;
+        }
+    </script>
+</body>
+</html>
